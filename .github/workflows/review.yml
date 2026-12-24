@@ -1,0 +1,14 @@
+name: Review docs
+on:
+  pull_request:
+    branches: [main]
+    paths: ['docs/**']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Checking $GITHUB_REF"
+      - if: github.event_name == 'pull_request'
+        run: echo "A documentation pull request"
