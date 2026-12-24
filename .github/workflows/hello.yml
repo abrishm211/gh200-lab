@@ -1,0 +1,21 @@
+name: Hello Actions
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Choose a practice environment
+        type: choice
+        options: [dev, test]
+        default: dev
+        required: true
+permissions: {}
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show the event
+        run: echo "Started by $GITHUB_EVENT_NAME"
+      - name: Write the summary
+        env:
+          TARGET: ${{ inputs.target }}
+        run: echo "## Ready for $TARGET" >> "$GITHUB_STEP_SUMMARY"
